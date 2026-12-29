@@ -18,6 +18,8 @@
       short: "Default · Neo-brutalist receipt",
       subtitle: "Ink stamps · Redacted tape · Acid lime highlights",
       image: "./assets/01_thermal_ledger_overview.png",
+      logImage: "./assets/02_activity_tape_filters.png",
+      logLabel: "Activity Tape",
       bg: "#F4F1E8",
       accent: "#C6F432",
       fonts: "Barlow Condensed + Space Mono",
@@ -34,6 +36,8 @@
       short: "India terrain & Refund Atoll",
       subtitle: "Dynamic elevation peaks · Fog mask · Warm parchment",
       image: "./assets/03_contour_atlas_overview.png",
+      logImage: "./assets/02_contour_atlas_log.png",
+      logLabel: "Survey Log",
       bg: "#F3EFE3",
       accent: "#CC5538",
       fonts: "DM Sans + JetBrains Mono",
@@ -50,6 +54,8 @@
       short: "3D sculpted clay pebbles",
       subtitle: "Matte depth · Dynamic category sizing · Bounce motion",
       image: "./assets/04_soft_pebble_clay_overview.png",
+      logImage: "./assets/02_soft_pebble_clay_log.png",
+      logLabel: "Activity",
       bg: "#E7ECF3",
       accent: "#5B8BFF",
       fonts: "Nunito + JetBrains Mono",
@@ -66,6 +72,8 @@
       short: "Hardware OLED & tactile switches",
       subtitle: "Recessed LCD readout · Vernier ruler · Equalizer bars",
       image: "./assets/05_analog_vault_overview.png",
+      logImage: "./assets/02_analog_vault_log.png",
+      logLabel: "Log",
       bg: "#DFDDD4",
       accent: "#F05A22",
       fonts: "JetBrains Mono",
@@ -82,6 +90,8 @@
       short: "Editorial print & treemap mosaic",
       subtitle: "Serif masthead · Cobalt & vermilion ink · Warm stock",
       image: "./assets/06_risograph_journal_overview.png",
+      logImage: "./assets/02_risograph_journal_log.png",
+      logLabel: "Feed",
       bg: "#FBF7F0",
       accent: "#1D3B8B",
       fonts: "Playfair Display + Space Mono",
@@ -98,6 +108,8 @@
       short: "Pure OLED dot-matrix & crimson LED",
       subtitle: "360° spend compass · True black #000 · Dot-matrix UI",
       image: "./assets/07_radar_glyph_overview.png",
+      logImage: "./assets/02_radar_glyph_log.png",
+      logLabel: "Log",
       bg: "#000000",
       accent: "#FF2020",
       fonts: "Doto + JetBrains Mono",
@@ -198,11 +210,19 @@
       heroOverviewImg.src = skin.image;
       heroOverviewImg.alt = `HushSpend ${skin.name} overview screen`;
     }
+    if (heroTapeImg) {
+      heroTapeImg.src = skin.logImage;
+      heroTapeImg.alt = `HushSpend ${skin.name} ${skin.logLabel} screen`;
+    }
+    const tapeToggleBtn = document.querySelector('[data-phone-view="tape"]');
+    if (tapeToggleBtn) {
+      tapeToggleBtn.textContent = skin.logLabel;
+    }
     if (phoneCaption) {
       phoneCaption.innerHTML =
         currentPhoneView === "overview"
           ? `Active skin: <strong>${skin.name}</strong> · ${skin.short}`
-          : `Viewing: <strong>Activity Tape</strong> · SQL-paged log &amp; date filters`;
+          : `Viewing: <strong>${skin.name} · ${skin.logLabel}</strong> · SQL-paged log &amp; date filters`;
     }
 
     if (persist) {
@@ -447,7 +467,7 @@
       heroTapeImg.classList.toggle("is-hidden", !showTape);
       const skin = SKIN_MAP[currentSkinKey] || SKIN_MAP.thermal_ledger;
       phoneCaption.innerHTML = showTape
-        ? `Viewing: <strong>Activity Tape</strong> · SQL-paged log &amp; date filters`
+        ? `Viewing: <strong>${skin.name} · ${skin.logLabel}</strong> · SQL-paged log &amp; date filters`
         : `Active skin: <strong>${skin.name}</strong> · ${skin.short}`;
     });
   });
