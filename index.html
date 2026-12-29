@@ -1,0 +1,492 @@
+<!DOCTYPE html>
+<html lang="en" data-skin="thermal_ledger">
+<head>
+  <meta charset="utf-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1" />
+  <title>HushSpend — Track Every Rupee. Whisper Zero Bytes.</title>
+  <meta name="description" content="HushSpend is an offline-first Android expense tracker that turns verified Indian bank, card, and UPI SMS into tactile spending insights with zero raw SMS storage and 6 live skins. Soon available on Google Play." />
+  <meta name="theme-color" content="#F4F1E8" />
+  <link rel="icon" type="image/png" href="./assets/icon_512x512.png" />
+
+  <!-- Matching Google Fonts for all 6 authentic HushSpend skins -->
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@700;800&family=DM+Sans:wght@400;500;600;700;800&family=Doto:ROND,wght@100,500..900&family=JetBrains+Mono:wght@400;500;700&family=Nunito:wght@500;700;800;900&family=Playfair+Display:ital,wght@0,700;0,800;1,700;1,800&family=Space+Mono:wght@400;700&display=swap" rel="stylesheet" />
+
+  <link rel="stylesheet" href="./styles.css" />
+</head>
+<body>
+  <a class="skip-link" href="#main">Skip to content</a>
+
+  <!-- Sticky Top Navigation -->
+  <header class="top-nav">
+    <div class="container nav-inner">
+      <a class="brand" href="#top" aria-label="HushSpend Home">
+        <img class="brand-icon" src="./assets/icon_512x512.png" alt="HushSpend app icon" width="36" height="36" />
+        <span class="brand-name">HushSpend</span>
+        <span class="status-chip"><span class="eyebrow-dot" style="width:6px;height:6px;box-shadow:none"></span>v0.1.6 · Closed Testing</span>
+      </a>
+
+      <nav class="nav-links" aria-label="Primary navigation">
+        <a href="#skins">Skins</a>
+        <a href="#firewall">Firewall Lab</a>
+        <a href="#privacy">Privacy</a>
+        <a href="#upcoming">Upcoming</a>
+        <a href="https://chaitanyabhaskar.github.io/hushspend-privacy/report.html" target="_blank" rel="noopener noreferrer">Report SMS ↗</a>
+      </nav>
+
+      <div class="nav-actions">
+        <button type="button" class="btn btn-primary btn-sm btn-play-nav" data-open-play-modal>Soon on Google Play</button>
+        <button type="button" class="menu-btn" id="menuToggle" aria-expanded="false" aria-controls="mobileDrawer" aria-label="Toggle navigation menu">☰</button>
+      </div>
+    </div>
+    <nav class="mobile-drawer" id="mobileDrawer" aria-label="Mobile navigation">
+      <a href="#skins">6 Tactile Skins</a>
+      <a href="#firewall">Live SMS Firewall Lab</a>
+      <a href="#privacy">Privacy &amp; Manifest</a>
+      <a href="#upcoming">Upcoming Features</a>
+      <a href="https://chaitanyabhaskar.github.io/hushspend-privacy/report.html" target="_blank" rel="noopener noreferrer">Report Missed SMS ↗</a>
+      <button type="button" class="btn btn-primary" data-open-play-modal style="width:100%">Soon Available on Google Play</button>
+    </nav>
+  </header>
+
+  <main id="main">
+    <!-- HERO SECTION with Option-R Noise -> Signal Canvas Backdrop -->
+    <section class="hero" id="top">
+      <canvas id="heroCanvas" aria-hidden="true"></canvas>
+      <div class="container hero-grid">
+        <div class="hero-copy">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Soon Available on Google Play · Android 8.0+</span>
+          </div>
+
+          <h1 class="hero-title">
+            Track every rupee.<br />
+            <span class="hero-highlight">Whisper zero bytes.</span>
+          </h1>
+
+          <p class="hero-sub">
+            An offline-first Android expense tracker that turns verified Indian bank, card, and UPI SMS alerts into tactile insights — encrypted locally with SQLCipher, discarding raw messages in memory, dressed in 6 living skins.
+          </p>
+
+          <div class="hero-cta-row">
+            <button type="button" class="play-badge-btn" data-open-play-modal>
+              <svg class="play-badge-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#FBBC05" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1.1z"/>
+                <path fill="#EA4335" d="M16.1 15.5l-3.2-3.2-9.3 9.3c.3.4.9.4 1.6.1l10.9-6.2z"/>
+                <path fill="#4285F4" d="M16.1 9.3L5.2 3.1c-.7-.4-1.3-.3-1.6.1l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <span class="play-badge-text">
+                <span class="play-badge-kicker">Soon Available On</span>
+                <span class="play-badge-title">Google Play</span>
+                <span class="play-badge-sub">Closed Testing · v0.1.6</span>
+              </span>
+            </button>
+
+            <a class="btn btn-secondary" href="#firewall">Try the Live SMS Firewall ↓</a>
+          </div>
+
+          <div class="trust-strip" role="list">
+            <div class="trust-item" role="listitem"><span class="trust-check">✓</span> 0 Network Permissions (v0.1.x Core)</div>
+            <div class="trust-item" role="listitem"><span class="trust-check">✓</span> Zero Raw SMS Stored</div>
+            <div class="trust-item" role="listitem"><span class="trust-check">✓</span> AES-256 SQLCipher Vault</div>
+            <div class="trust-item" role="listitem"><span class="trust-check">✓</span> 6 Dynamic Skins &amp; Icons</div>
+          </div>
+        </div>
+
+        <!-- 3D Tilt Live Phone Stage -->
+        <div class="phone-stage">
+          <div class="phone-frame" id="phoneFrame" aria-label="Interactive HushSpend app preview">
+            <div class="phone-notch" aria-hidden="true"><span class="phone-cam"></span></div>
+            <div class="phone-screen">
+              <img id="heroPhoneOverview" src="./assets/01_thermal_ledger_overview.png" alt="HushSpend Thermal Ledger overview screen" />
+              <img id="heroPhoneTape" class="is-hidden" src="./assets/02_activity_tape_filters.png" alt="HushSpend Activity Tape with SQL paging and filters" />
+            </div>
+          </div>
+
+          <div class="phone-controls">
+            <div class="screen-toggle" role="tablist" aria-label="Preview screen mode">
+              <button type="button" class="active" data-phone-view="overview" role="tab" aria-selected="true">Overview</button>
+              <button type="button" data-phone-view="tape" role="tab" aria-selected="false">Activity Tape</button>
+            </div>
+          </div>
+          <div class="phone-caption" id="phoneCaption">
+            Active skin: <strong>Thermal Ledger</strong> · Default neo-brutalist receipt
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- Live Chameleon Skin Switcher Strip -->
+    <div class="container skin-strip-wrap">
+      <div class="card skin-strip" id="skinStrip" role="group" aria-label="Live website skin switcher"></div>
+    </div>
+
+    <!-- 6 TACTILE SKINS GALLERY -->
+    <section class="section" id="skins">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Chameleon Design System</span>
+          <h2 class="section-title">One engine. Six living personalities.</h2>
+          <p class="section-sub">Click any card to transform this entire website — colors, typography, borders, shadows, canvas glyphs, and live phone preview — just like switching skins and dynamic launcher icons inside HushSpend.</p>
+        </div>
+
+        <div class="skins-grid reveal" id="skinsGrid"></div>
+      </div>
+    </section>
+
+    <!-- INTERACTIVE SMS FIREWALL SIMULATOR -->
+    <section class="section section-alt" id="firewall">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Interactive Demo · Runs 100% in Your Browser</span>
+          <h2 class="section-title">Try the on-device SMS firewall.</h2>
+          <p class="section-sub">Pick a realistic Indian alert or paste your own redacted example. Watch HushSpend's 4-stage pipeline drop OTPs, promo spam, and future debit reminders in memory while keeping only structured fields.</p>
+        </div>
+
+        <div class="firewall-layout reveal">
+          <div class="card firewall-panel">
+            <div class="preset-row" id="presetRow" role="group" aria-label="Sample SMS presets"></div>
+
+            <div class="field">
+              <label for="smsHeader">Sender Header (TRAI DLT)</label>
+              <input id="smsHeader" type="text" maxlength="32" value="AX-HDFCBK-S" autocomplete="off" />
+            </div>
+
+            <div class="field">
+              <label for="smsBody">SMS Message Body (Redacted Sample)</label>
+              <textarea id="smsBody" maxlength="500"></textarea>
+            </div>
+
+            <button type="button" class="btn btn-primary" id="runSimBtn" style="width:100%">Run Local Pipeline ▸</button>
+            <p class="sim-note">Privacy note: This simulator runs strictly inside your browser tab with JavaScript — nothing you type here leaves your device.</p>
+          </div>
+
+          <div class="card firewall-panel">
+            <div class="stages-list" id="stagesList">
+              <div class="stage-row" data-stage="0">
+                <div class="stage-num">1</div>
+                <div>
+                  <div class="stage-name">TRAI DLT Header Gate</div>
+                  <div class="stage-detail" id="stageDetail0">Checks -T / approved -S suffixes; blocks -P, -G &amp; personal #s</div>
+                </div>
+                <span class="stage-status" id="stageStatus0">Ready</span>
+              </div>
+              <div class="stage-row" data-stage="1">
+                <div class="stage-num">2</div>
+                <div>
+                  <div class="stage-name">Scam, OTP &amp; Tense Firewall</div>
+                  <div class="stage-detail" id="stageDetail1">Rejects OTPs, loan/URL bait &amp; "will be debited" reminders</div>
+                </div>
+                <span class="stage-status" id="stageStatus1">Ready</span>
+              </div>
+              <div class="stage-row" data-stage="2">
+                <div class="stage-num">3</div>
+                <div>
+                  <div class="stage-name">Issuer Template &amp; Dedupe</div>
+                  <div class="stage-detail" id="stageDetail2">Leftmost amount match, balance mask &amp; HMAC-SHA256 fingerprint</div>
+                </div>
+                <span class="stage-status" id="stageStatus2">Ready</span>
+              </div>
+              <div class="stage-row" data-stage="3">
+                <div class="stage-num">4</div>
+                <div>
+                  <div class="stage-name">Local SQLCipher Vault</div>
+                  <div class="stage-detail" id="stageDetail3">Raw SMS discarded in memory; structured row written encrypted</div>
+                </div>
+                <span class="stage-status" id="stageStatus3">Ready</span>
+              </div>
+            </div>
+
+            <div class="output-box" id="simOutput">
+              <div class="output-box-head">
+                <span>Pipeline Output</span>
+                <span class="out-badge-store" id="simVerdict">READY</span>
+              </div>
+              <pre id="simJson">Click "Run Local Pipeline" or pick a preset above.</pre>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- CORE FEATURES BENTO & MANIFEST INSPECTOR -->
+    <section class="section" id="privacy">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Built for Paranoid Privacy</span>
+          <h2 class="section-title">No logins. No ads. No surprises.</h2>
+          <p class="section-sub">Every design choice in HushSpend v0.1.x treats your financial SMS as sacred. Inspect the actual Android manifest strategy right below.</p>
+        </div>
+
+        <div class="bento-grid reveal">
+          <article class="card bento-card bento-span-2">
+            <div style="display:flex;align-items:center;justify-content:space-between;flex-wrap:wrap;gap:10px">
+              <div style="display:flex;align-items:center;gap:12px">
+                <span class="bento-icon" aria-hidden="true">🛡</span>
+                <div>
+                  <h3>Compile-Time Zero Network Core</h3>
+                  <p style="font-size:12.5px"><code>AndroidManifest.xml</code> strips network &amp; ad permissions at build time in v0.1.x.</p>
+                </div>
+              </div>
+              <div class="manifest-tabs" role="tablist" aria-label="Manifest permission view">
+                <button type="button" class="manifest-tab active" data-manifest="blocked" role="tab" aria-selected="true">Blocked</button>
+                <button type="button" class="manifest-tab" data-manifest="allowed" role="tab" aria-selected="false">Declared</button>
+              </div>
+            </div>
+            <div class="code-window" id="manifestCode" aria-live="polite"></div>
+          </article>
+
+          <article class="card bento-card">
+            <span class="bento-icon" aria-hidden="true">🔐</span>
+            <h3>Encrypted SQLCipher Vault</h3>
+            <p>All records live in a local SQLCipher database whose passphrase is wrapped by Android Keystore (AES-256-GCM). Cloud auto-backup is disabled (<code>allowBackup="false"</code>).</p>
+            <div class="bento-chips">
+              <span class="mini-chip good">SQLCipher 4</span>
+              <span class="mini-chip">Biometric Lock</span>
+            </div>
+          </article>
+
+          <article class="card bento-card">
+            <span class="bento-icon" aria-hidden="true">∑</span>
+            <h3>Honest Expense Math</h3>
+            <p>Refunds stay separate and never subtract from your spend. Salary/credits live in their own lane. Credit-card bill payments are excluded to prevent double-counting.</p>
+            <div class="bento-chips">
+              <span class="mini-chip">HMAC Dedupe</span>
+              <span class="mini-chip">1-Tap Revert</span>
+            </div>
+          </article>
+
+          <article class="card bento-card">
+            <span class="bento-icon" aria-hidden="true">≈</span>
+            <h3>Sensory Flow &amp; Native Haptics</h3>
+            <p>Fluid tab-swipe motion with gliding skin-matched indicators, subtle micro-springs, and crisp native haptics — without requesting the <code>VIBRATE</code> permission.</p>
+            <div class="bento-chips">
+              <span class="mini-chip">Dynamic Icons</span>
+              <span class="mini-chip">0 VIBRATE Perm</span>
+            </div>
+          </article>
+
+          <article class="card bento-card">
+            <span class="bento-icon" aria-hidden="true">⤓</span>
+            <h3>Offline Reports &amp; Backups</h3>
+            <p>Export clean A4 PDF summaries, formula-safe CSVs, and password-encrypted <code>.ese.bak</code> backups using PBKDF2-SHA256 (310k) + AES-256-GCM + GZIP locally.</p>
+            <div class="bento-chips">
+              <span class="mini-chip">PDF</span>
+              <span class="mini-chip">CSV</span>
+              <span class="mini-chip">.ese.bak</span>
+            </div>
+          </article>
+
+          <article class="card bento-card bento-span-2 jan-notice">
+            <div style="display:flex;align-items:flex-start;gap:14px">
+              <span class="bento-icon" aria-hidden="true">!</span>
+              <div>
+                <h3>Important Notice · Bank SMS Under ₹500 (Effective Jan 1, 2027)</h3>
+                <p style="margin-top:4px;color:var(--ink)">Starting January 1, 2027, banks are beginning to stop sending SMS alerts for transactions below ₹500. Because HushSpend reads SMS only, those lower-value transactions may not appear automatically. Manual/cash entry is already built in, and we're exploring privacy-respecting workarounds for future updates.</p>
+              </div>
+            </div>
+          </article>
+        </div>
+      </div>
+    </section>
+
+    <!-- UPCOMING FEATURES & ISOLATED ARCHITECTURE -->
+    <section class="section section-alt" id="upcoming">
+      <div class="container">
+        <div class="section-head reveal">
+          <span class="eyebrow">Public Roadmap · Isolated by Architecture</span>
+          <h2 class="section-title">What’s shipping next — without compromising the parser.</h2>
+          <p class="section-sub">Our free core stays strictly local and on-device forever. Future connected features (news, subscriptions, and optional AI insights) will live in separate modules that cannot touch raw SMS or your local database.</p>
+        </div>
+
+        <div class="roadmap-grid reveal">
+          <article class="card road-card is-current">
+            <div class="road-phase">
+              <span class="road-ver">v0.1.6</span>
+              <span class="road-badge live">Current · Testing</span>
+            </div>
+            <h3>Offline Core &amp; Feedback Portal</h3>
+            <ul>
+              <li>19-bank DLT SMS parser + anti-spam firewall</li>
+              <li>6 dynamic skins, Sensory Flow &amp; native haptics</li>
+              <li>Day-1 running-month scan + manual entries</li>
+              <li><em>Improve Experience</em> browser link to private report page (30-day auto-delete)</li>
+            </ul>
+          </article>
+
+          <article class="card road-card">
+            <div class="road-phase">
+              <span class="road-ver">v0.2.x</span>
+              <span class="road-badge">Upcoming</span>
+            </div>
+            <h3>News &amp; Updates Feed</h3>
+            <ul>
+              <li>Opt-in release notes &amp; bank parser coverage updates</li>
+              <li>Optional topic-only push alerts (e.g., Jan 2027 guidance)</li>
+              <li>Zero personal or financial payload in notifications</li>
+            </ul>
+          </article>
+
+          <article class="card road-card">
+            <div class="road-phase">
+              <span class="road-ver">v0.3.x</span>
+              <span class="road-badge">Upcoming</span>
+            </div>
+            <h3>Optional HushSpend Plus</h3>
+            <ul>
+              <li>Google Play Billing managed subscription tier</li>
+              <li>Cancel anytime; local data stays intact on downgrade</li>
+              <li>Free Core stays complete offline without paying</li>
+            </ul>
+          </article>
+
+          <article class="card road-card">
+            <div class="road-phase">
+              <span class="road-ver">v0.4.x+</span>
+              <span class="road-badge">Upcoming</span>
+            </div>
+            <h3>Subscriber AI Spend Insights</h3>
+            <ul>
+              <li>Opt-in natural-language spend trends &amp; anomaly notes</li>
+              <li>Receives <strong>only</strong> anonymized aggregate summaries</li>
+              <li>Never raw SMS, OTPs, account last-4, or ref HMACs</li>
+            </ul>
+          </article>
+        </div>
+
+        <div class="card backlog-strip reveal">
+          <strong>Also Exploring:</strong>
+          <span>• Post-Jan 1, 2027 <code>&lt; ₹500</code> bank alert workarounds</span>
+          <span>• Dedicated Investments tracking module (currently tracked inside spend)</span>
+          <span>• Updated Privacy Policy v2 &amp; Terms before any connected feature ships</span>
+        </div>
+
+        <!-- Interactive Isolated Layered Architecture Explorer -->
+        <div class="arch-explorer reveal">
+          <div class="arch-stack" role="tablist" aria-label="Isolated architecture layers">
+            <button type="button" class="card arch-layer active" data-arch="core" role="tab" aria-selected="true">
+              <div>
+                <div class="arch-layer-title">Layer 1 · Air-Gapped Local Core</div>
+                <div class="arch-layer-sub">:core:sms · :core:engine · :core:data · :core:export</div>
+              </div>
+              <span class="mono" style="font-weight:700">→</span>
+            </button>
+
+            <div class="arch-arrow">↕ strict allowlist firewall (opt-in only) ↕</div>
+
+            <button type="button" class="card arch-layer" data-arch="dto" role="tab" aria-selected="false">
+              <div>
+                <div class="arch-layer-title">Boundary · Anonymized DTO Gate</div>
+                <div class="arch-layer-sub">AnonymizedSpendSnapshotBuilder (in :core:domain)</div>
+              </div>
+              <span class="mono" style="font-weight:700">→</span>
+            </button>
+
+            <div class="arch-arrow">↕ HTTPS/TLS + Play entitlement check ↕</div>
+
+            <button type="button" class="card arch-layer" data-arch="net" role="tab" aria-selected="false">
+              <div>
+                <div class="arch-layer-title">Layer 2 · Isolated Optional Network</div>
+                <div class="arch-layer-sub">:core:updates · :core:billing · :core:ai-insights</div>
+              </div>
+              <span class="mono" style="font-weight:700">→</span>
+            </button>
+          </div>
+
+          <div class="card arch-detail" id="archDetail" aria-live="polite">
+            <div class="mono" style="font-size:11px;font-weight:700;text-transform:uppercase;letter-spacing:0.08em;color:var(--muted)" id="archKicker">Layer 1 · Zero Network Imports</div>
+            <h3 id="archTitle">Air-Gapped Local Core</h3>
+            <p id="archDesc"></p>
+            <div class="arch-cols">
+              <div class="arch-subbox allow">
+                <h4 id="archAllowTitle">Lives Here</h4>
+                <ul id="archAllowList"></ul>
+              </div>
+              <div class="arch-subbox block">
+                <h4 id="archBlockTitle">Forbidden</h4>
+                <ul id="archBlockList"></ul>
+              </div>
+            </div>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- FINAL PLAY STORE CTA BANNER -->
+    <section class="section">
+      <div class="container">
+        <div class="card cta-banner reveal">
+          <div class="eyebrow">
+            <span class="eyebrow-dot" aria-hidden="true"></span>
+            <span>Closed Testing Live · Public Launch Soon</span>
+          </div>
+          <h2>Calm, private spending insights are coming to Google Play.</h2>
+          <p>We’re polishing HushSpend v0.1.6 with closed testers right now. Spotted a missed bank SMS format? Send a redacted sample through our private report portal (auto-deletes in 30 days).</p>
+          <div class="cta-actions">
+            <button type="button" class="play-badge-btn" data-open-play-modal>
+              <svg class="play-badge-svg" viewBox="0 0 24 24" aria-hidden="true">
+                <path fill="#34A853" d="M3.6 2.4c-.3.3-.5.8-.5 1.4v16.4c0 .6.2 1.1.5 1.4l.1.1 9.2-9.2v-.2L3.7 2.3l-.1.1z"/>
+                <path fill="#FBBC05" d="M16 15.6l-3.1-3.1v-.2L16 9.2l.1.1 3.6 2.1c1 .6 1 1.5 0 2.1l-3.6 2-.1.1z"/>
+                <path fill="#EA4335" d="M16.1 15.5l-3.2-3.2-9.3 9.3c.3.4.9.4 1.6.1l10.9-6.2z"/>
+                <path fill="#4285F4" d="M16.1 9.3L5.2 3.1c-.7-.4-1.3-.3-1.6.1l9.3 9.3 3.2-3.2z"/>
+              </svg>
+              <span class="play-badge-text">
+                <span class="play-badge-kicker">Soon Available On</span>
+                <span class="play-badge-title">Google Play</span>
+              </span>
+            </button>
+            <a class="btn btn-secondary" href="https://chaitanyabhaskar.github.io/hushspend-privacy/report.html" target="_blank" rel="noopener noreferrer">Improve Experience · Report SMS ↗</a>
+          </div>
+        </div>
+      </div>
+    </section>
+  </main>
+
+  <footer class="site-footer">
+    <div class="container">
+      <div class="footer-inner">
+        <div>
+          <div class="brand" style="margin-bottom:8px">
+            <img class="brand-icon" src="./assets/icon_512x512.png" alt="" width="30" height="30" style="width:30px;height:30px" />
+            <span class="brand-name" style="font-size:19px">HushSpend</span>
+          </div>
+          <div>Offline-first SMS expense tracker for Android.</div>
+        </div>
+        <div class="footer-links">
+          <a href="https://chaitanyabhaskar.github.io/hushspend-privacy/" target="_blank" rel="noopener noreferrer">Privacy Policy</a>
+          <a href="https://chaitanyabhaskar.github.io/hushspend-privacy/report.html" target="_blank" rel="noopener noreferrer">Report Missed SMS</a>
+          <a href="https://github.com/chaitanyabhaskar/hushspend-privacy/issues" target="_blank" rel="noopener noreferrer">Support / Issues</a>
+        </div>
+      </div>
+      <div class="footer-legal">
+        &copy; 2026 Chaitanya Bhaskar Chalapaka. All rights reserved. &middot; Package: <code>io.github.chaitanyabhaskar.hushspend</code> &middot; Currently in Closed Testing (<code>v0.1.6</code>). Google Play and the Google Play logo are trademarks of Google LLC.
+      </div>
+    </div>
+  </footer>
+
+  <!-- Soon on Google Play Modal -->
+  <div class="modal-backdrop" id="playModal" role="dialog" aria-modal="true" aria-labelledby="playModalTitle" aria-hidden="true">
+    <div class="card modal-dialog">
+      <button type="button" class="modal-close" id="playModalClose" aria-label="Close modal">×</button>
+      <span class="eyebrow"><span class="eyebrow-dot" aria-hidden="true"></span>Coming Soon</span>
+      <h3 id="playModalTitle">Soon Available on Google Play</h3>
+      <p>HushSpend (<strong>v0.1.6</strong>) is currently running through <strong>Google Play Closed Testing</strong> while we refine bank SMS parsing rules and finish Play Store verification.</p>
+      <ul class="modal-list">
+        <li><strong>Core promise:</strong> On-device SMS parsing, encrypted local SQLCipher storage, zero raw SMS stored, zero ads.</li>
+        <li><strong>No public store link yet:</strong> Once Play Console approves production rollout, the live download button will appear right here.</li>
+        <li><strong>Help improve accuracy:</strong> Submit redacted missed-alert samples via our private feedback page (auto-deletes in 30 days).</li>
+      </ul>
+      <div class="modal-actions">
+        <a class="btn btn-primary" href="https://chaitanyabhaskar.github.io/hushspend-privacy/report.html" target="_blank" rel="noopener noreferrer">Report Missed SMS ↗</a>
+        <a class="btn btn-secondary" href="https://chaitanyabhaskar.github.io/hushspend-privacy/" target="_blank" rel="noopener noreferrer">Read Privacy Policy</a>
+        <button type="button" class="btn btn-ghost" id="playModalOk">Close</button>
+      </div>
+    </div>
+  </div>
+
+  <script src="./app.js" defer></script>
+</body>
+</html>
